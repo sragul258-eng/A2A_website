@@ -1,100 +1,104 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
-import { fadeIn, slideInLeft } from "../ui/motion";
-import { Section, SectionHeader } from "../ui/section";
+import {
+  fadeIn,
+  slideInLeft,
+  staggerChildren,
+  viewportOnce,
+} from "@/components/ui/motion";
+import { Section, SectionHeader } from "@/components/ui/section";
+import { SafeImage } from "@/components/ui/safe-image";
+import { SITE_IMAGES } from "@/lib/images";
 
 const approachRows = [
   {
+    number: "01",
     title: "Professional Engineers",
-    body:
-      "Technical knowledge and a systematic approach to diagnosing laptop issues.",
+    body: "Technical knowledge and a systematic approach to diagnosing laptop issues accurately.",
   },
   {
+    number: "02",
     title: "Transparent Service",
-    body:
-      "Clear communication about the problem, recommended solution, and estimated cost.",
+    body: "Clear communication about the problem, recommended solution, and estimated cost upfront.",
   },
   {
+    number: "03",
     title: "Affordable Solutions",
-    body:
-      "Practical service options with cost-conscious recommendations.",
+    body: "Practical service options with cost-conscious recommendations and no unnecessary upsells.",
   },
   {
+    number: "04",
     title: "Customer Communication",
-    body:
-      "Keeping you informed throughout the service process, every step of the way.",
+    body: "Keeping you informed throughout the service process, every step of the way.",
   },
 ];
-
-const staggerRows = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15 },
-  },
-};
 
 export function WhyChooseUs() {
   return (
     <Section className="bg-bg-soft">
-      <div className="grid lg:grid-cols-12 gap-12 items-center">
-        {/* Image column — blends into content area */}
-        <div className="lg:col-span-5 order-last lg:order-first">
-          <motion.div
-            variants={fadeIn}
-            initial="hidden"
-            animate="visible"
-            className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl border border-border"
-          >
-            <Image
-              src="https://images.unsplash.com/photo-1555149133-09e916666ca8?q=80&w=1600&auto=format&fit=crop"
-              alt="A2A Laptop Shopp workshop environment"
+      <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Left: Servicing Image with smooth gradient blend */}
+        <motion.div
+          variants={fadeIn}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="lg:col-span-5"
+        >
+          <div className="relative h-[420px] sm:h-[500px] lg:h-[560px] rounded-[28px] overflow-hidden border border-white/80 shadow-glass">
+            <SafeImage
+              src={SITE_IMAGES.workshop.whyChooseUs.src}
+              alt={SITE_IMAGES.workshop.whyChooseUs.alt}
               fill
-              sizes="(max-width: 1024px) 100vw, 600px"
-              className="object-cover object-center transition-opacity duration-500 group-hover:opacity-95"
+              sizes="(max-width: 1024px) 100vw, 520px"
+              className="object-cover object-center"
               loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/40 to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6">
-              <h3 className="text-xl font-heading font-bold text-white">
-                Built on technical expertise
+            {/* Smooth gradient blend */}
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/25 to-transparent" />
+            <div className="hidden lg:block absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-bg-soft/70 to-transparent" />
+
+            <div className="absolute bottom-6 left-6 right-6 glass-navy rounded-[20px] p-5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-pale-blue/80 block mb-1">
+                Illustrative Workshop View
+              </span>
+              <h3 className="text-lg font-heading font-bold text-white">
+                Built on Technical Expertise
               </h3>
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
 
-        {/* Content column */}
-        <div className="lg:col-span-7 space-y-6">
+        {/* Right: Four aligned content blocks */}
+        <div className="lg:col-span-7">
           <SectionHeader
-            eyebrow="Our approach to service"
+            eyebrow="Our Approach to Service"
             title="Good Service Starts with the Right Approach."
-            className="text-left"
+            align="left"
+            className="mb-8"
           />
 
           <motion.div
-            variants={staggerRows}
+            variants={staggerChildren}
             initial="hidden"
-            animate="visible"
-            className="space-y-5"
+            whileInView="visible"
+            viewport={viewportOnce}
+            className="space-y-4"
           >
-            {approachRows.map((row, i) => (
+            {approachRows.map((row) => (
               <motion.div
-                key={row.title}
+                key={row.number}
                 variants={slideInLeft}
-                initial="hidden"
-                animate="visible"
-                transition={{ delay: i * 0.1 }}
-                className="glass-soft rounded-xl p-6 border border-border flex gap-4"
+                className="glass rounded-[22px] p-5 sm:p-6 flex items-start gap-4 sm:gap-5 hover:border-blue-accent/35 transition-colors"
               >
-                <div className="w-10 h-10 rounded-lg bg-navy-deep flex items-center justify-center text-white shrink-0">
-                  <span className="text-sm font-bold">{i + 1}</span>
+                <div className="w-11 h-11 rounded-[14px] bg-navy-deep text-white flex items-center justify-center shrink-0 font-heading text-sm font-bold shadow-soft">
+                  {row.number}
                 </div>
                 <div>
-                  <h4 className="font-heading font-semibold text-navy-deep">
+                  <h3 className="font-heading font-semibold text-navy-deep text-base sm:text-lg mb-1">
                     {row.title}
-                  </h4>
+                  </h3>
                   <p className="text-text-secondary text-sm leading-relaxed">
                     {row.body}
                   </p>

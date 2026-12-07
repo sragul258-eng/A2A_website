@@ -2,100 +2,114 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, ChevronUp } from "lucide-react";
-import { fadeInUp } from "../ui/motion";
-import { Section, SectionHeader } from "../ui/section";
+import { ChevronDown } from "lucide-react";
+import { Section, SectionHeader } from "@/components/ui/section";
+import { cn } from "@/lib/utils";
 
 const faqs = [
   {
-    q: "Which laptop brands do you service?",
-    a:
-      "We service all major laptop brands including Dell, HP, Lenovo, Apple MacBook, Acer, Asus, and MSI. If you're unsure, get in touch and we'll confirm.",
+    question: "Which laptop brands do you service?",
+    answer:
+      "We service all major laptop brands including Apple MacBook, Dell, HP, Lenovo, Asus, Acer, MSI, and Samsung across Windows, macOS, and Linux systems.",
   },
   {
-    q: "Do I need to book an appointment?",
-    a:
-      "Walk-ins are welcome, but booking ahead helps us allocate an engineer and parts in advance. Use our booking form or call us.",
+    question: "Do I need an appointment?",
+    answer:
+      "Booking online in advance helps us prepare for your device and reduce wait times, though walk-in enquiries are also welcome. Please note that online submissions are service enquiries until confirmed by our team.",
   },
   {
-    q: "How much does laptop servicing cost?",
-    a:
-      "Cost depends on the issue and laptop model. We provide a clear estimate after diagnosis, and work only proceeds with your approval.",
+    question: "How much does laptop servicing cost?",
+    answer:
+      "Service pricing depends on the specific laptop model, fault type, and any replacement parts needed. After initial inspection and diagnosis, we provide a clear, transparent estimate before starting any repair work.",
   },
   {
-    q: "How long does a repair take?",
-    a:
-      "Most common repairs are completed within 1–3 business days. Chip-level or parts-dependent repairs may take longer — we'll give you a realistic timeline.",
+    question: "How long does a repair take?",
+    answer:
+      "Routine maintenance, software troubleshooting, and RAM or SSD upgrades are often completed faster, while chip-level motherboard repairs or specialized part replacements take longer depending on diagnostics and part availability.",
   },
   {
-    q: "Can I upgrade my laptop's RAM or SSD?",
-    a:
-      "Yes. We offer RAM and SSD upgrades on compatible models and will recommend the best option for your needs and budget.",
+    question: "Can I upgrade my RAM or SSD?",
+    answer:
+      "Yes. We inspect your laptop's hardware compatibility and recommend reliable RAM and NVMe/SATA SSD upgrade options to boost boot times, multitasking, and storage capacity.",
   },
   {
-    q: "How do you handle customer data?",
-    a:
-      "We do not ask for or store your laptop passwords. Your data remains on your device, and we handle devices with care and confidentiality.",
+    question: "How do you handle customer data?",
+    answer:
+      "We treat your privacy seriously. We do not ask for or store your personal passwords unnecessarily, and your files remain on your device unless a drive replacement or OS reinstallation requires an approved backup.",
   },
   {
-    q: "How can I contact A2A Laptop Shopp?",
-    a:
-      "Email us at a2alaptopshopp@gmail.com, message us on WhatsApp, or visit our shop. Contact details are in the footer.",
+    question: "How can I contact A2A?",
+    answer:
+      "You can submit a service enquiry through our Book a Service page, email us at a2alaptopshopp@gmail.com, or reach out via our configured phone and WhatsApp channels.",
   },
 ];
 
 export function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <Section className="bg-bg-soft">
       <SectionHeader
-        eyebrow="Frequently asked questions"
-        title="Questions? We've Got You Covered."
-        description="Straight answers about our service, straight from the team."
+        eyebrow="Frequently Asked Questions"
+        title="Clear Answers Before You Book."
+        description="Everything you need to know about our laptop servicing, diagnostics, upgrades, and data care."
       />
 
-      <div className="max-w-3xl mx-auto space-y-3">
-        {faqs.map((faq, i) => {
-          const isOpen = openIndex === i;
+      <div className="max-w-3xl mx-auto space-y-3.5">
+        {faqs.map((faq, index) => {
+          const isOpen = openIndex === index;
           return (
-            <motion.div
-              key={i}
-              variants={fadeInUp}
-              initial="hidden"
-              animate="visible"
-              transition={{ delay: i * 0.08 }}
-              className="glass-soft rounded-xl border border-border overflow-hidden"
+            <div
+              key={faq.question}
+              className={cn(
+                "rounded-[22px] transition-all duration-300 overflow-hidden",
+                isOpen
+                  ? "glass border-blue-accent/35 shadow-glass"
+                  : "glass-soft hover:border-blue-accent/25"
+              )}
             >
               <button
-                onClick={() =>
-                  setOpenIndex(openIndex === i ? null : i)
-                }
-                className="flex w-full items-center justify-between p-6 text-left hover:bg-white/40 transition-colors"
+                type="button"
+                onClick={() => setOpenIndex(isOpen ? null : index)}
                 aria-expanded={isOpen}
+                className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
               >
-                <span className="font-medium text-navy-deep">{faq.q}</span>
-                {isOpen ? (
-                  <ChevronUp className="w-4 h-4 text-blue-accent" />
-                ) : (
-                  <ChevronDown className="w-4 h-4 text-text-secondary" />
-                )}
+                <span className="font-heading font-semibold text-base sm:text-lg text-navy-deep">
+                  {faq.question}
+                </span>
+                <span
+                  className={cn(
+                    "w-9 h-9 rounded-[12px] flex items-center justify-center shrink-0 transition-colors",
+                    isOpen
+                      ? "bg-navy-deep text-white"
+                      : "bg-pale-blue text-navy-deep"
+                  )}
+                >
+                  <ChevronDown
+                    className={cn(
+                      "w-4 h-4 transition-transform duration-300",
+                      isOpen && "rotate-180"
+                    )}
+                  />
+                </span>
               </button>
-              <AnimatePresence mode="wait">
+
+              <AnimatePresence initial={false}>
                 {isOpen && (
                   <motion.div
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    className="px-6 pb-6"
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
                   >
-                    <p className="text-text-secondary leading-relaxed">
-                      {faq.a}
-                    </p>
+                    <div className="px-6 pb-5 pt-0 text-sm sm:text-base text-text-secondary leading-relaxed border-t border-border/50 mt-1 pt-4">
+                      {faq.answer}
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
-            </motion.div>
+            </div>
           );
         })}
       </div>

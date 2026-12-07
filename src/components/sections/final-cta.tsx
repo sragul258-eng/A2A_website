@@ -2,80 +2,97 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { fadeInUp } from "../ui/motion";
-import { Section } from "../ui/section";
-import { Button } from "../ui/button";
-import { Mail, Phone, MessageCircle } from "lucide-react";
+import { ArrowRight, MessageCircle, Mail } from "lucide-react";
+import { Section } from "@/components/ui/section";
+import { Button } from "@/components/ui/button";
+import { fadeInUp, viewportOnce } from "@/components/ui/motion";
+import { SITE_CONFIG, getWhatsAppHref } from "@/lib/site-config";
 
 export function FinalCTA() {
-  return (
-    <Section className="bg-navy-deep">
-      <div className="glass-soft rounded-2xl p-10 md:p-14 border border-white/10 text-center">
-        <motion.div variants={fadeInUp} initial="hidden" animate="visible">
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-4">
-            Let's Get Your Laptop Back on Track.
-          </h2>
-          <p className="text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
-            Have a laptop issue or planning an upgrade? Connect with our team
-            and let us help you find the right solution.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="solid" size="lg" asChild className="shadow-lg shadow-blue-accent/30">
-              <Link href="/book">Book a Service</Link>
-            </Button>
-            <Button variant="outline" size="lg" asChild className="border-white/20 text-white hover:bg-white/10">
-              <Link href="https://wa.me" target="_blank" rel="noopener noreferrer">
-                Chat on WhatsApp
-              </Link>
-            </Button>
-          </div>
-        </motion.div>
+  const whatsappHref = getWhatsAppHref(
+    "Hello A2A Laptop Shopp, I need assistance with my laptop."
+  );
 
-        <div className="mt-12 pt-10 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex items-center gap-3 text-left">
-            <div className="w-10 h-10 rounded-lg bg-blue-accent flex items-center justify-center text-white">
-              <LaptopIcon />
-            </div>
-            <div>
-              <p className="font-semibold text-white">A2A Laptop Shopp</p>
-              <p className="text-xs text-slate-400">Professional Laptop Care</p>
-            </div>
-          </div>
-          <div className="flex gap-6 text-sm text-slate-300">
-            <div className="flex items-center gap-2">
-              <Mail className="w-4 h-4" />
-              <a href="mailto:a2alaptopshopp@gmail.com" className="hover:text-white transition-colors">
-                a2alaptopshopp@gmail.com
-              </a>
+  return (
+    <Section className="bg-white">
+      <motion.div
+        variants={fadeInUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        className="relative rounded-[32px] overflow-hidden bg-gradient-to-br from-navy-deep via-navy-primary to-navy-secondary p-8 sm:p-12 md:p-16 text-center shadow-navy"
+      >
+        {/* Ambient lighting effects */}
+        <div
+          aria-hidden="true"
+          className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-blue-accent/30 blur-3xl pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-pale-blue/15 blur-3xl pointer-events-none"
+        />
+
+        <div className="relative z-10 max-w-2xl mx-auto">
+          <div className="glass-navy rounded-[28px] p-6 sm:p-10">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold uppercase tracking-[0.14em] text-pale-blue mb-5">
+              Ready to Help
+            </span>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-heading font-bold text-white leading-[1.15] mb-4">
+              Let&apos;s Get Your Laptop Back on Track.
+            </h2>
+
+            <p className="text-base sm:text-lg text-slate-200 leading-relaxed mb-8">
+              Connect with our team and find the right technical solution for
+              your laptop.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Button
+                variant="glass"
+                size="lg"
+                asChild
+                className="w-full sm:w-auto font-semibold"
+              >
+                <Link href="/book">
+                  Book a Service
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </Button>
+
+              {whatsappHref ? (
+                <Button
+                  variant="outline-light"
+                  size="lg"
+                  asChild
+                  className="w-full sm:w-auto"
+                >
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    Chat on WhatsApp
+                  </a>
+                </Button>
+              ) : (
+                <Button
+                  variant="outline-light"
+                  size="lg"
+                  asChild
+                  className="w-full sm:w-auto"
+                >
+                  <a href={`mailto:${SITE_CONFIG.email}`}>
+                    <Mail className="w-4 h-4" />
+                    Email Our Team
+                  </a>
+                </Button>
+              )}
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </Section>
-  );
-}
-
-function LaptopIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      className="w-5 h-5"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
-      />
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-      />
-    </svg>
   );
 }

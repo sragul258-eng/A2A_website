@@ -1,124 +1,129 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { fadeInUp, scaleIn } from "../ui/motion";
-import { Section, SectionHeader } from "../ui/section";
-import { Button } from "../ui/button";
+import { ArrowUpRight } from "lucide-react";
+import { fadeInUp, staggerChildren, viewportOnce } from "@/components/ui/motion";
+import { Section, SectionHeader } from "@/components/ui/section";
+import { SafeImage } from "@/components/ui/safe-image";
+import { SITE_IMAGES } from "@/lib/images";
+import { cn } from "@/lib/utils";
 
 const services = [
   {
     id: "chip-level",
     title: "Chip-Level Service",
-    body:
-      "Technical diagnosis and motherboard-level repair solutions performed by skilled engineers.",
-    image:
-      "https://images.unsplash.com/photo-1581092921464-ea7be707a540?q=80&w=1200&auto=format&fit=crop",
-    featured: true,
+    tag: "Motherboard & Micro-Soldering",
+    body: "Technical diagnosis and motherboard-level repair solutions performed by skilled engineers.",
+    image: SITE_IMAGES.services.chipLevel,
+    span: "lg:col-span-7",
   },
   {
     id: "hardware-upgrades",
     title: "Hardware Upgrades",
-    body:
-      "RAM, SSD, and compatible hardware upgrades to improve performance and extend laptop life.",
-    image:
-      "https://images.unsplash.com/photo-1591445377439-c5803ac59f65?q=80&w=1200&auto=format&fit=crop",
-    featured: false,
+    tag: "RAM & NVMe SSD",
+    body: "RAM, SSD, and compatible hardware upgrades to improve speed and extend laptop life.",
+    image: SITE_IMAGES.services.hardwareUpgrades,
+    span: "lg:col-span-5",
   },
   {
     id: "laptop-maintenance",
     title: "Laptop Maintenance",
-    body:
-      "Internal cleaning, cooling-system maintenance, and preventive care to keep your laptop running cool.",
-    image:
-      "https://images.unsplash.com/photo-1555149133-09e916666ca8?q=80&w=1200&auto=format&fit=crop",
-    featured: false,
+    tag: "Thermal & Cooling Care",
+    body: "Internal cleaning, cooling-system maintenance, and preventive care to keep your laptop running cool.",
+    image: SITE_IMAGES.services.laptopMaintenance,
+    span: "lg:col-span-5",
   },
   {
     id: "software-solutions",
     title: "Software Solutions",
-    body:
-      "Operating system installation, troubleshooting, and software support for all major platforms.",
-    image:
-      "https://images.unsplash.com/photo-1531296476807-07e278058f82?q=80&w=1200&auto=format&fit=crop",
-    featured: false,
+    tag: "OS & Performance",
+    body: "Operating system installation, troubleshooting, and software support for major platforms.",
+    image: SITE_IMAGES.services.softwareSolutions,
+    span: "lg:col-span-7",
   },
   {
     id: "screen-keyboard",
     title: "Screen and Keyboard Repair",
-    body:
-      "Solutions for damaged displays, keyboards, and related components with quality replacement parts.",
-    image:
-      "https://images.unsplash.com/photo-1603424088867-09b3b2b9bf90?q=80&w=1200&auto=format&fit=crop",
-    featured: false,
+    tag: "Display & Input",
+    body: "Solutions for damaged displays, keyboards, and related components with quality replacement parts.",
+    image: SITE_IMAGES.services.screenKeyboard,
+    span: "lg:col-span-6",
   },
   {
     id: "power-charging",
     title: "Power and Charging Issues",
-    body:
-      "Diagnosis of charging problems and power-related faults, from ports to battery health.",
-    image:
-      "https://images.unsplash.com/photo-1550745167-9bc3d3986831?q=80&w=1200&auto=format&fit=crop",
-    featured: false,
+    tag: "Battery & DC Circuits",
+    body: "Diagnosis of charging problems and power-related faults, from ports to battery health.",
+    image: SITE_IMAGES.services.powerCharging,
+    span: "lg:col-span-6",
   },
 ];
 
 export function Services() {
   return (
-    <Section>
+    <Section className="bg-white">
       <SectionHeader
-        eyebrow="Complete laptop care"
+        eyebrow="Complete Laptop Care"
         title="Complete Laptop Care. All in One Place."
-        description="From hardware repairs to performance upgrades, we provide practical technical solutions for your laptop needs."
+        description="From chip-level diagnostics to performance upgrades, we provide practical technical solutions for every laptop need."
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-        {services.map((service) => {
-          const isFeatured = service.featured;
-          return (
-            <motion.div
-              key={service.id}
-              variants={scaleIn}
-              initial="hidden"
-              animate="visible"
-              className={`
-                relative group rounded-xl overflow-hidden cursor-pointer aspect-video
-                ${isFeatured ? "md:col-span-7 lg:col-span-8" : "md:col-span-5 lg:col-span-4"}
-              `}
-              whileHover={{ scale: isFeatured ? 1 : 1.01 }}
+      <motion.div
+        variants={staggerChildren}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6"
+      >
+        {services.map((service) => (
+          <motion.article
+            key={service.id}
+            variants={fadeInUp}
+            className={cn(
+              "group relative rounded-[26px] overflow-hidden min-h-[300px] sm:min-h-[330px] border border-border shadow-soft hover:shadow-navy transition-all duration-300",
+              service.span
+            )}
+          >
+            <Link
+              href={`/services#${service.id}`}
+              className="block relative w-full h-full min-h-[300px] sm:min-h-[330px]"
             >
-              <Image
-                src={service.image}
-                alt={service.title}
+              <SafeImage
+                src={service.image.src}
+                alt={service.image.alt}
                 fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 45vw"
+                className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/40 to-transparent p-6 flex flex-col justify-end">
-                <span className="text-xs font-semibold tracking-wider text-blue-accent/90 mb-2">
-                  View details
+
+              {/* Rich Navy Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/95 via-navy-deep/65 to-navy-deep/20 transition-opacity duration-300" />
+
+              {/* Top Tag Pill */}
+              <div className="absolute top-5 left-5 right-5 flex items-center justify-between gap-2">
+                <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-medium text-white">
+                  {service.tag}
                 </span>
-                <h3 className="text-xl md:text-2xl font-heading font-bold text-white mb-2">
+                <span className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-blue-accent group-hover:border-blue-accent">
+                  <ArrowUpRight className="w-4 h-4" />
+                </span>
+              </div>
+
+              {/* Bottom Content */}
+              <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-7">
+                <h3 className="text-xl sm:text-2xl font-heading font-bold text-white mb-2">
                   {service.title}
                 </h3>
-                <p className="text-slate-200 text-sm md:text-base leading-relaxed line-clamp-3 opacity-90">
+                <p className="text-sm sm:text-base text-slate-200 leading-relaxed line-clamp-2 max-w-xl">
                   {service.body}
                 </p>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  asChild
-                  className="mt-4 border-white/30 text-white hover:bg-white/20 w-fit"
-                >
-                  <Link href={`/services#${service.id}`}>Learn more</Link>
-                </Button>
               </div>
-            </motion.div>
-          );
-        })}
-      </div>
+            </Link>
+          </motion.article>
+        ))}
+      </motion.div>
     </Section>
   );
 }

@@ -2,8 +2,21 @@
 
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Laptop, LogOut, Mail, Users, FileText, Shield, Settings, LayoutDashboard } from "lucide-react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import {
+  Laptop,
+  LogOut,
+  Mail,
+  Users,
+  FileText,
+  Settings,
+  LayoutDashboard,
+  Image as ImageIcon,
+  Menu,
+  X,
+  ExternalLink,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const adminItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -14,55 +27,101 @@ const adminItems = [
   { href: "/admin/settings", label: "Business Settings", icon: Settings },
 ];
 
-function ImageIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-    </svg>
-  );
+function subscribeStorage(callback: () => void) {
+  window.addEventListener("storage", callback);
+  return () => window.removeEventListener("storage", callback);
 }
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+function getAdminSnapshot(): boolean | null {
+  return localStorage.getItem("a2a_admin") === "true";
+}
+
+function getServerAdminSnapshot(): boolean | null {
+  return null;
+}
+
+export default function AdminLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const router = useRouter();
   const pathname = usePathname();
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const isAuthenticated = useSyncExternalStore(
+    subscribeStorage,
+    getAdminSnapshot,
+    getServerAdminSnapshot
+  );
 
-  // Simple auth check — frontend only, real auth via Supabase needed for production
+  const isLoginRoute = pathname === "/admin/login";
+
   useEffect(() => {
-    const isAdmin = localStorage.getItem("a2a_admin");
-    if (!isAdmin && pathname !== "/admin/login") {
+    if (isAuthenticated === false && !isLoginRoute) {
       router.replace("/admin/login");
     }
-  }, [router, pathname]);
+  }, [router, isAuthenticated, isLoginRoute]);
 
   const handleLogout = () => {
     localStorage.removeItem("a2a_admin");
     router.replace("/admin/login");
   };
 
+  if (isLoginRoute) {
+    return <>{children}</>;
+  }
+
+  if (isAuthenticated !== true) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-bg-soft p-6">
+        <div className="glass rounded-[24px] p-8 text-center max-w-sm w-full">
+          <div className="w-12 h-12 rounded-[14px] bg-navy-deep text-white flex items-center justify-center mx-auto mb-4">
+            <Laptop className="w-6 h-6" />
+          </div>
+          <p className="font-heading font-semibold text-navy-deep">
+            Verifying Admin Access...
+          </p>
+          <p className="text-xs text-text-secondary mt-1">
+            Redirecting to sign in if required.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const currentLabel =
+    adminItems.find((i) => i.href === pathname)?.label || "Admin";
+
   return (
-    <div className="flex h-screen overflow-hidden bg-bg-soft">
+    <div className="min-h-screen bg-bg-soft flex">
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-border transform transition-transform duration-300 ${
+        className={cn(
+          "fixed inset-y-0 left-0 z-50 w-64 bg-white/95 backdrop-blur-xl border-r border-border flex flex-col transition-transform duration-300 lg:translate-x-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
+        )}
       >
-        <div className="flex items-center justify-between h-16 px-6 border-b border-border">
-          <div className="font-heading font-bold text-navy-deep text-xl flex items-center gap-2">
-            <Laptop className="w-6 h-6" /> A2A Admin
-          </div>
-          <button
-            onClick={() => setSidebarOpen(false)}
-            className="p-2 text-text-secondary hover:text-navy-deep md:hidden"
+        <div className="flex items-center justify-between h-16 px-5 border-b border-border shrink-0">
+          <Link
+            href="/admin"
+            className="font-heading font-bold text-navy-deep text-lg flex items-center gap-2.5"
           >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
+            <div className="w-8 h-8 rounded-[10px] bg-navy-deep text-white flex items-center justify-center">
+              <Laptop className="w-4 h-4" />
+            </div>
+            <span>A2A Admin</span>
+          </Link>
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(false)}
+            className="p-2 rounded-[10px] text-text-secondary hover:text-navy-deep lg:hidden"
+            aria-label="Close sidebar"
+          >
+            <X className="w-5 h-5" />
           </button>
         </div>
 
-        <nav className="p-4 space-y-1">
+        <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto">
           {adminItems.map((item) => {
             const Icon = item.icon;
             const isActive = pathname === item.href;
@@ -71,23 +130,32 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 key={item.href}
                 href={item.href}
                 onClick={() => setSidebarOpen(false)}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
+                className={cn(
+                  "flex items-center gap-3 px-4 py-3 rounded-[14px] text-sm font-medium transition-all",
                   isActive
-                    ? "bg-navy-deep/5 text-blue-accent border border-blue-accent/20"
-                    : "text-text-secondary hover:bg-bg-soft hover:text-navy-deep"
-                }`}
+                    ? "bg-navy-deep text-white shadow-soft"
+                    : "text-text-secondary hover:bg-pale-blue/60 hover:text-navy-deep"
+                )}
               >
-                <Icon className="w-5 h-5" />
-                {item.label}
+                <Icon className="w-4 h-4 shrink-0" />
+                <span>{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        <div className="absolute bottom-0 left-0 right-0 p-6 border-t border-border">
+        <div className="p-4 border-t border-border space-y-2 shrink-0">
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 px-4 py-2.5 rounded-[14px] text-xs font-medium text-text-secondary hover:bg-bg-soft hover:text-navy-deep transition-colors"
+          >
+            <ExternalLink className="w-4 h-4" />
+            View Public Website
+          </Link>
           <button
+            type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"
+            className="flex w-full items-center gap-2.5 px-4 py-2.5 rounded-[14px] text-sm font-medium text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             Sign Out
@@ -95,44 +163,38 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
       </aside>
 
-      {/* Overlay for mobile sidebar */}
+      {/* Mobile Overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/20 md:hidden"
+          className="fixed inset-0 z-40 bg-navy-deep/30 backdrop-blur-xs lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
-      {/* Main content */}
-      <div className="flex-1 overflow-y-auto ml-64 md:ml-0">
-        <header className="sticky top-0 z-20 bg-white/80 backdrop-blur border-b border-border px-6 py-4 flex items-center justify-between">
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col min-w-0 lg:pl-64">
+        <header className="sticky top-0 z-30 h-16 glass-soft border-b border-border px-4 sm:px-8 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="md:hidden p-2 text-text-secondary hover:text-navy-deep"
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              className="lg:hidden p-2 rounded-[10px] text-text-secondary hover:text-navy-deep hover:bg-pale-blue/60"
+              aria-label="Open sidebar"
             >
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
+              <Menu className="w-5 h-5" />
             </button>
             <h1 className="font-heading font-semibold text-navy-deep text-lg">
-              {adminItems.find((i) => i.href === pathname)?.label || "Admin"}
+              {currentLabel}
             </h1>
           </div>
-          <div className="flex items-center gap-3">
-            <span className="hidden sm:block text-sm text-text-secondary">
-              A2A Laptop Shopp
-            </span>
-            <button
-              onClick={handleLogout}
-              className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-navy-deep hover:bg-bg-soft transition-colors"
-            >
-              Sign Out <LogOut className="w-4 h-4" />
-            </button>
-          </div>
+          <span className="text-xs font-medium px-3 py-1 rounded-full bg-pale-blue text-navy-primary">
+            Prototype Mode
+          </span>
         </header>
 
-        <main className="section-inner">{children}</main>
+        <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto">
+          {children}
+        </main>
       </div>
     </div>
   );

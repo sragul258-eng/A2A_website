@@ -1,84 +1,103 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { fadeInUp, scaleIn } from "../ui/motion";
-import { Section, SectionHeader } from "../ui/section";
+import {
+  CalendarCheck,
+  SearchCheck,
+  FileSpreadsheet,
+  Wrench,
+  PackageCheck,
+} from "lucide-react";
+import { Section, SectionHeader } from "@/components/ui/section";
+import { fadeInUp, staggerChildren, viewportOnce } from "@/components/ui/motion";
 
 const steps = [
   {
-    step: 1,
+    step: "01",
+    icon: CalendarCheck,
     title: "Book Your Service",
-    body:
-      "Tell us about your laptop and the issue you're facing. We'll schedule a convenient time for inspection.",
+    description:
+      "Submit your laptop details and issue online or connect via WhatsApp.",
   },
   {
-    step: 2,
+    step: "02",
+    icon: SearchCheck,
     title: "Device Inspection",
-    body:
-      "Our engineers examine your laptop thoroughly to identify the root cause of the problem.",
+    description:
+      "Our engineers carefully inspect your laptop to identify the root cause.",
   },
   {
-    step: 3,
-    title: "Diagnosis and Estimate",
-    body:
-      "We explain the problem, recommend a solution, and provide a clear cost estimate for your approval.",
+    step: "03",
+    icon: FileSpreadsheet,
+    title: "Diagnosis & Estimate",
+    description:
+      "Receive a clear technical explanation and transparent cost estimate first.",
   },
   {
-    step: 4,
-    title: "Repair and Testing",
-    body:
-      "Repair work proceeds only after you approve the proposed solution. Every repair is tested before completion.",
+    step: "04",
+    icon: Wrench,
+    title: "Repair & Testing",
+    description:
+      "Precision servicing followed by multi-point stability and thermal checks.",
   },
   {
-    step: 5,
+    step: "05",
+    icon: PackageCheck,
     title: "Ready for Collection",
-    body:
-      "Your laptop is ready for collection, cleaned, tested, and performing at its best.",
+    description:
+      "Pick up your tested, reliable laptop with clear guidance on care.",
   },
 ];
 
 export function ServiceTimeline() {
   return (
-    <Section>
+    <Section className="bg-white">
       <SectionHeader
-        eyebrow="Our service process"
+        eyebrow="Service Process"
         title="Simple. Transparent. Professional."
-        description="Repair work proceeds only after you approve the proposed solution. No surprises, no hidden costs."
+        description="A structured five-step workflow so you always know what is happening with your laptop."
       />
 
-      <div className="relative max-w-4xl mx-auto">
-        {/* Timeline connector line */}
-        <div className="absolute left-10 top-0 bottom-0 w-0.5 bg-border" />
+      <div className="relative">
+        {/* Desktop horizontal connecting line */}
+        <div
+          aria-hidden="true"
+          className="hidden lg:block absolute top-11 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-pale-blue via-blue-accent/40 to-pale-blue z-0"
+        />
 
-        {steps.map((step, i) => (
-          <motion.div
-            key={step.step}
-            variants={fadeInUp}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: i * 0.15 }}
-            className="relative mb-16 pl-14"
-          >
-            {/* Step marker */}
-            <div className="absolute left-0 top-4 w-8 h-8 rounded-full bg-navy-deep flex items-center justify-center text-white font-heading font-bold shadow-lg z-10">
-              {step.step}
-            </div>
-
-            <div className="glass-soft rounded-2xl p-8 border border-border relative">
-              <div className="flex items-start gap-4">
-                <div className="text-xs font-semibold tracking-wider text-blue-accent mb-1">
-                  Step {step.step}
+        <motion.div
+          variants={staggerChildren}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 relative z-10"
+        >
+          {steps.map((item) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.step}
+                variants={fadeInUp}
+                className="glass-card-tint rounded-[24px] p-6 flex flex-col items-start lg:items-center lg:text-center h-full"
+              >
+                <div className="flex items-center gap-3 lg:flex-col lg:gap-2 mb-4">
+                  <div className="relative w-14 h-14 rounded-[18px] bg-navy-deep text-white flex items-center justify-center shadow-soft">
+                    <Icon className="w-6 h-6" />
+                    <span className="absolute -top-2 -right-2 px-2 py-0.5 rounded-full bg-blue-accent text-white text-[10px] font-bold">
+                      {item.step}
+                    </span>
+                  </div>
                 </div>
-                <h4 className="font-heading font-semibold text-navy-deep text-lg mb-2">
-                  {step.title}
-                </h4>
-                <p className="text-text-secondary leading-relaxed">
-                  {step.body}
+                <h3 className="font-heading font-semibold text-navy-deep text-base sm:text-lg mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-text-secondary leading-relaxed">
+                  {item.description}
                 </p>
-              </div>
-            </div>
-          </motion.div>
-        ))}
+              </motion.div>
+            );
+          })}
+        </motion.div>
       </div>
     </Section>
   );
