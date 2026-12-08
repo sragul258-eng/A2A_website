@@ -2,120 +2,83 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, HelpCircle } from "lucide-react";
+import {
+  ArrowRight,
+  Cpu,
+  HardDrive,
+  Fan,
+  Terminal,
+  Monitor,
+  BatteryCharging,
+  HelpCircle,
+} from "lucide-react";
 import { Navbar } from "@/components/navigation/navbar";
 import { Footer } from "@/components/sections/footer";
 import { Section, SectionHeader } from "@/components/ui/section";
-import { Button } from "@/components/ui/button";
 import { SafeImage } from "@/components/ui/safe-image";
 import { fadeInUp, staggerChildren, viewportOnce } from "@/components/ui/motion";
 import { SITE_IMAGES } from "@/lib/images";
 
-const serviceDetails = [
-  {
-    id: "hardware-repair",
-    bookingKey: "chip-level",
-    title: "Hardware Repair",
-    tag: "Components & Ports",
-    body: "Component-level repairs for damaged laptop hardware, including motherboards, ports, connectors, and internal circuitry.",
-    image: SITE_IMAGES.services.hardwareRepair,
-    issues: [
-      "Laptop won't power on",
-      "Broken DC power jack",
-      "Damaged USB or HDMI ports",
-      "Motherboard failure",
-      "Overheating and thermal shutdown",
-    ],
-  },
+const serviceCatalogue = [
   {
     id: "chip-level",
     bookingKey: "chip-level",
+    category: "Motherboard",
+    icon: Cpu,
     title: "Chip-Level Service",
-    tag: "Micro-Soldering",
-    body: "Motherboard-level diagnosis and repair using professional diagnostic tools and precision micro-soldering techniques.",
+    description:
+      "Motherboard diagnostics, short-circuit resolution, and precision micro-soldering.",
     image: SITE_IMAGES.services.chipLevel,
-    issues: [
-      "No display output",
-      "Short circuits on motherboard",
-      "Failed power circuits",
-      "Corrosion or liquid damage",
-      "Chip-level component replacement",
-    ],
   },
   {
     id: "hardware-upgrades",
     bookingKey: "hardware-upgrades",
-    title: "RAM and SSD Upgrades",
-    tag: "Speed & Storage",
-    body: "Memory and NVMe/SATA storage upgrades to improve responsiveness, multitasking, and boot times on compatible laptops.",
+    category: "Performance",
+    icon: HardDrive,
+    title: "Hardware Upgrades",
+    description:
+      "Compatible RAM and NVMe SSD upgrades for faster boot times and multitasking.",
     image: SITE_IMAGES.services.hardwareUpgrades,
-    issues: [
-      "Slow overall performance",
-      "Low storage space",
-      "Long startup and boot times",
-      "Multitasking lag",
-      "Outdated hard drive technology",
-    ],
   },
   {
     id: "laptop-maintenance",
     bookingKey: "laptop-maintenance",
-    title: "Laptop Cleaning and Maintenance",
-    tag: "Thermal Care",
-    body: "Internal dust removal, fan and heatsink servicing, thermal paste replacement, and preventive hardware care.",
+    category: "Thermal Care",
+    icon: Fan,
+    title: "Laptop Maintenance",
+    description:
+      "Internal dust cleaning, fan servicing, and thermal paste replacement.",
     image: SITE_IMAGES.services.laptopMaintenance,
-    issues: [
-      "Loud or grinding fan noise",
-      "Frequent overheating",
-      "Dust buildup inside vents",
-      "Thermal throttling under load",
-      "Reduced battery efficiency",
-    ],
-  },
-  {
-    id: "screen-keyboard",
-    bookingKey: "screen-keyboard",
-    title: "Display and Keyboard Repair",
-    tag: "Screen & Input",
-    body: "Screen replacement, keyboard repair, and hinge servicing for damaged displays and unresponsive input devices.",
-    image: SITE_IMAGES.services.screenKeyboard,
-    issues: [
-      "Cracked or broken screen",
-      "Flickering or dim display",
-      "Unresponsive keyboard keys",
-      "Liquid spill on keyboard",
-      "Backlight or hinge issues",
-    ],
   },
   {
     id: "software-solutions",
     bookingKey: "software-solutions",
-    title: "Software Installation & Troubleshooting",
-    tag: "OS & Drivers",
-    body: "Operating system installation, driver configuration, malware removal, and software support for major platforms.",
+    category: "OS & Drivers",
+    icon: Terminal,
+    title: "Software Solutions",
+    description:
+      "Clean OS installation, driver configuration, and system troubleshooting.",
     image: SITE_IMAGES.services.softwareSolutions,
-    issues: [
-      "Operating system boot errors",
-      "Virus and malware removal",
-      "Driver conflicts & updates",
-      "Clean OS installation",
-      "System sluggishness",
-    ],
+  },
+  {
+    id: "screen-keyboard",
+    bookingKey: "screen-keyboard",
+    category: "Display & Input",
+    icon: Monitor,
+    title: "Screen and Keyboard Repair",
+    description:
+      "Display panel replacement, keyboard repairs, and hinge alignment.",
+    image: SITE_IMAGES.services.screenKeyboard,
   },
   {
     id: "power-charging",
     bookingKey: "power-charging",
+    category: "Power & Battery",
+    icon: BatteryCharging,
     title: "Power and Charging Issues",
-    tag: "Battery & Power",
-    body: "Diagnosis and repair of charging problems, battery health checks, adapter testing, and power-related faults.",
+    description:
+      "DC jack repair, battery health diagnostics, and charging circuit fixes.",
     image: SITE_IMAGES.services.powerCharging,
-    issues: [
-      "Laptop not charging",
-      "Battery drains rapidly",
-      "Loose charging port",
-      "Power adapter faults",
-      "Sudden unexpected shutdowns",
-    ],
   },
 ];
 
@@ -157,96 +120,97 @@ export default function ServicesPage() {
     <div className="flex flex-col flex-1">
       <Navbar />
       <main id="main-content" className="flex-1">
-        {/* Hero */}
-        <section className="relative bg-navy-deep pt-32 pb-16 sm:pt-36 sm:pb-20 overflow-hidden">
+        {/* Compact Navy Header Banner */}
+        <section className="relative bg-navy-deep pt-28 pb-12 sm:pt-32 sm:pb-14 overflow-hidden">
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(57,119,197,0.3),transparent_60%)] pointer-events-none"
+            className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(57,119,197,0.28),transparent_60%)] pointer-events-none"
           />
-          <div className="section-inner relative z-10">
-            <SectionHeader
-              eyebrow="Our Service Offering"
-              title="Solutions for Every Laptop Need."
-              description="Systematic diagnostics, transparent estimates, and careful servicing across hardware, chip-level, and software needs."
-              theme="dark"
-              className="mb-0"
-            />
+          <div className="section-inner relative z-10 text-center max-w-2xl mx-auto">
+            <span className="eyebrow justify-center text-pale-blue mb-2.5">
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-pale-blue" />
+              Our Service Catalogue
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.5rem] font-heading font-bold text-white leading-[1.15] mb-3">
+              Complete Laptop Care. All in One Place.
+            </h1>
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed mx-auto">
+              From chip-level diagnostics to performance upgrades, we provide
+              practical technical solutions for every laptop need.
+            </p>
           </div>
         </section>
 
-        {/* Services Grid */}
-        <Section className="bg-bg-soft">
+        {/* Strict 3x2 Desktop Service Grid */}
+        <Section className="bg-bg-soft py-12 md:py-14">
           <motion.div
             variants={staggerChildren}
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
+            className="grid grid-cols-1 md:grid-cols-2 min-[1200px]:grid-cols-3 gap-6"
           >
-            {serviceDetails.map((svc) => (
-              <motion.article
-                key={svc.id}
-                id={svc.id}
-                variants={fadeInUp}
-                className="glass rounded-[26px] overflow-hidden flex flex-col h-full scroll-mt-28 hover:shadow-navy transition-shadow duration-300"
-              >
-                <div className="relative h-52 w-full overflow-hidden">
-                  <SafeImage
-                    src={svc.image.src}
-                    alt={svc.image.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover object-center"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy-deep/20 to-transparent" />
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-medium text-white">
-                    {svc.tag}
-                  </span>
-                </div>
+            {serviceCatalogue.map((svc) => {
+              const Icon = svc.icon;
+              return (
+                <motion.article
+                  key={svc.id}
+                  id={svc.id}
+                  variants={fadeInUp}
+                  className="scroll-mt-24 h-full"
+                >
+                  <Link
+                    href={`/book?service=${encodeURIComponent(svc.bookingKey)}`}
+                    className="group flex flex-col h-full rounded-[22px] overflow-hidden bg-white/[0.82] backdrop-blur-[16px] border border-[#DBE6F5]/90 shadow-[0_8px_28px_-10px_rgba(8,26,53,0.1)] hover:border-blue-accent/45 hover:shadow-[0_14px_34px_-10px_rgba(57,119,197,0.24)] transition-all duration-300"
+                  >
+                    {/* Compact Top Image Container (140-150px) */}
+                    <div className="relative w-full h-[140px] sm:h-[150px] shrink-0 overflow-hidden border-b border-[#DBE6F5]/80 bg-pale-blue/40">
+                      <SafeImage
+                        src={svc.image.src}
+                        alt={svc.image.alt}
+                        fill
+                        sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw"
+                        className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+                        loading="lazy"
+                      />
+                    </div>
 
-                <div className="p-6 sm:p-7 flex flex-col flex-1">
-                  <h2 className="font-heading font-bold text-navy-deep text-xl mb-2.5">
-                    {svc.title}
-                  </h2>
-                  <p className="text-text-secondary text-sm leading-relaxed mb-5">
-                    {svc.body}
-                  </p>
+                    {/* Consistent Content Area (~150-165px) */}
+                    <div className="p-5 flex flex-col flex-1 justify-between gap-3">
+                      <div className="space-y-1.5">
+                        <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-blue-accent">
+                          <Icon className="w-3.5 h-3.5" />
+                          <span>{svc.category}</span>
+                        </div>
 
-                  <div className="mb-6 flex-1">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-blue-accent mb-3">
-                      Common Issues Addressed
-                    </h3>
-                    <ul className="space-y-2 text-sm text-text-primary">
-                      {svc.issues.map((issue) => (
-                        <li key={issue} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-blue-accent shrink-0 mt-0.5" />
-                          <span>{issue}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                        <h2 className="font-heading font-semibold text-navy-deep text-[1.05rem] sm:text-lg leading-snug">
+                          {svc.title}
+                        </h2>
 
-                  <Button variant="solid" size="md" asChild className="w-full">
-                    <Link
-                      href={`/book?service=${encodeURIComponent(svc.bookingKey)}`}
-                    >
-                      Enquire About This Service
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </Button>
-                </div>
-              </motion.article>
-            ))}
+                        <p className="text-text-secondary text-sm leading-relaxed line-clamp-2">
+                          {svc.description}
+                        </p>
+                      </div>
+
+                      <div className="pt-2 border-t border-border/60 flex items-center justify-between text-xs font-semibold text-navy-primary group-hover:text-blue-accent transition-colors">
+                        <span>Book or Enquire</span>
+                        <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      </div>
+                    </div>
+                  </Link>
+                </motion.article>
+              );
+            })}
           </motion.div>
         </Section>
 
-        {/* Interactive Problem Selector */}
-        <Section className="bg-white">
+        {/* Compact Problem Selector */}
+        <Section className="bg-white py-12 md:py-14">
           <SectionHeader
             eyebrow="Quick Diagnosis"
             title="Not Sure Which Service You Need?"
             description="Select the symptom that best matches your laptop issue to start a pre-filled service enquiry."
+            className="mb-8 md:mb-10"
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
@@ -254,14 +218,14 @@ export default function ServicesPage() {
               <Link
                 key={item.label}
                 href={`/book?service=${encodeURIComponent(item.service)}&issue=${encodeURIComponent(item.label)}`}
-                className="group glass-card-tint rounded-[22px] p-5 flex items-center justify-between gap-4 hover:border-blue-accent/50 transition-all"
+                className="group glass-card-tint rounded-[20px] p-4 sm:p-5 flex items-center justify-between gap-4 hover:border-blue-accent/50 transition-all"
               >
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-[14px] bg-navy-deep text-white flex items-center justify-center shrink-0 group-hover:bg-blue-accent transition-colors">
-                    <HelpCircle className="w-5 h-5" />
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-[12px] bg-navy-deep text-white flex items-center justify-center shrink-0 group-hover:bg-blue-accent transition-colors">
+                    <HelpCircle className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="font-heading font-semibold text-navy-deep text-sm sm:text-base">
+                    <p className="font-heading font-semibold text-navy-deep text-sm">
                       {item.label}
                     </p>
                     <p className="text-xs text-text-secondary mt-0.5">
