@@ -30,7 +30,7 @@ const trustCards = [
 
 export function TrustIndicators() {
   return (
-    <Section className="bg-bg-soft">
+    <Section className="bg-bg-soft py-14 md:py-16">
       {/* Subtle ambient light */}
       <div
         aria-hidden="true"
@@ -41,6 +41,7 @@ export function TrustIndicators() {
         eyebrow="Built on Trust"
         title="Technology Deserves Expert Care."
         description="A2A Laptop Shopp focuses on reliable laptop servicing through technical knowledge, careful diagnosis, and transparent communication."
+        className="mb-9 md:mb-10"
       />
 
       <motion.div
@@ -56,14 +57,14 @@ export function TrustIndicators() {
             <motion.div
               key={card.title}
               variants={fadeInUp}
-              whileHover={{ y: -5 }}
-              transition={{ duration: 0.25 }}
-              className="glass-card-tint rounded-[24px] p-7 flex flex-col h-full"
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.22 }}
+              className="glass-card-tint rounded-[22px] p-6 flex flex-col h-full"
             >
-              <div className="w-12 h-12 rounded-[16px] bg-navy-deep text-white flex items-center justify-center mb-5 shadow-soft">
-                <Icon className="w-6 h-6" />
+              <div className="w-11 h-11 rounded-[14px] bg-navy-deep text-white flex items-center justify-center mb-4 shadow-soft">
+                <Icon className="w-5 h-5" />
               </div>
-              <h3 className="font-heading text-lg font-semibold text-navy-deep mb-2.5">
+              <h3 className="font-heading text-lg font-semibold text-navy-deep mb-2">
                 {card.title}
               </h3>
               <p className="text-sm text-text-secondary leading-relaxed flex-1">

@@ -33,22 +33,17 @@ export function Navbar() {
   const isHome = pathname === "/";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 50);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // At top of Home (dark hero), blend cleanly with hero; otherwise crisp white glass
+  // At top of Home (dark hero), blend cleanly with hero; beyond 50px scroll, transition to translucent white glass
   const overDarkHero = isHome && !scrolled && !mobileOpen;
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled ? "py-3" : "py-4"
-      )}
-    >
+    <header className="fixed top-0 left-0 right-0 z-50 py-3.5 transition-colors duration-300">
       <div className="section-inner">
         <nav
           aria-label="Primary navigation"
@@ -56,7 +51,7 @@ export function Navbar() {
             "flex items-center justify-between h-16 px-4 sm:px-6 rounded-[22px] transition-all duration-300",
             overDarkHero
               ? "bg-white/10 backdrop-blur-md border border-white/20 text-white shadow-none"
-              : "glass border border-white/85 text-navy-deep shadow-glass"
+              : "bg-white/75 backdrop-blur-[20px] border border-white/85 text-navy-deep shadow-glass"
           )}
         >
           {/* Left: A2A Logo */}
